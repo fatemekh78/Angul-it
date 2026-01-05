@@ -1,0 +1,14 @@
+.image-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.image-item {
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.image-item.selected {
+  border-color: blue;
+}

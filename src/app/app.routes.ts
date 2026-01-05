@@ -1,3 +1,11 @@
 import { Routes } from '@angular/router';
 
-export const routes: Routes = [];
+import { Home } from './home/home';
+import { Captcha } from './captcha/captcha';
+import { Result } from './result/result';
+
+export const routes: Routes = [
+  { path: '', component: Home },
+  { path: 'captcha', component: Captcha },
+  { path: 'result', component: Result }
+];

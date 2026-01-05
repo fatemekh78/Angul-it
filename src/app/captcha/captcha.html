@@ -1,0 +1,77 @@
+<h1>{{ stages[currentStage].title }}</h1>
+
+@if (currentStage === 0) {
+  <div>
+    <p>Question: What is 2 + 3?</p>
+    <input type="text" [(ngModel)]="stage1Answer" placeholder="Your answer" />
+  </div>
+}
+
+@if (currentStage === 1) {
+  <div>
+    <p>Stage 2: Which one is an animal?</p>
+
+    <label>
+      <input
+        type="radio"
+        name="stage2"
+        value="Cat"
+        [(ngModel)]="stage2Answer"
+      />
+      Cat
+    </label>
+
+    <label>
+      <input
+        type="radio"
+        name="stage2"
+        value="Doll"
+        [(ngModel)]="stage2Answer"
+      />
+      Doll
+    </label>
+
+    <label>
+      <input
+        type="radio"
+        name="stage2"
+        value="Car"
+        [(ngModel)]="stage2Answer"
+      />
+      Car
+    </label>
+
+    <p>Your choice: {{ stage2Answer }}</p>
+  </div>
+}
+@if (currentStage === 2) {
+  <div>
+    <p>Stage 3: Select all images that contain a car or a bicycle.</p>
+
+    <div class="image-grid">
+      @for (img of imageOptions; track img.id) {
+        <div
+          class="image-item"
+          (click)="toggleImageSelection(img.id)"
+          [class.selected]="selectedImageIds.includes(img.id)"
+        >
+          <img [src]="img.src" [alt]="img.alt" />
+        </div>
+      }
+    </div>
+
+    <p>Selected IDs: {{ selectedImageIds }}</p>
+  </div>
+}
+
+<div>
+  <button (click)="prevStage()" [disabled]="currentStage === 0">
+    Previous
+  </button>
+  <button
+    (click)="nextStage()"
+    [disabled]="currentStage === stages.length - 1 || !isCurrentStageValid()"
+  >
+    Next
+  </button>
+</div>
