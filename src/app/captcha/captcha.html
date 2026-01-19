@@ -1,77 +1,78 @@
-<h1>{{ stages[currentStage].title }}</h1>
+<div class="captcha-wrapper">
+  <h1>{{ stages[currentStage].title }}</h1>
+  <p style="text-align: center; color: #666; font-size: 0.9em;">Stage: {{ currentStage + 1 }} of {{ stages.length }}</p>
 
-@if (currentStage === 0) {
-  <div>
-    <p>Question: What is 2 + 3?</p>
-    <input type="text" [(ngModel)]="stage1Answer" placeholder="Your answer" />
-  </div>
-}
+  @if (currentStage === 0) {
+    <div>
+      <div class="question-box">
+        <p class="question-text">{{ currentQuestion?.prompt }}</p>
+        <p class="question-number">Question {{ stage1Question }} of 3</p>
+      </div>
 
-@if (currentStage === 1) {
-  <div>
-    <p>Stage 2: Which one is an animal?</p>
-
-    <label>
-      <input
-        type="radio"
-        name="stage2"
-        value="Cat"
-        [(ngModel)]="stage2Answer"
-      />
-      Cat
-    </label>
-
-    <label>
-      <input
-        type="radio"
-        name="stage2"
-        value="Doll"
-        [(ngModel)]="stage2Answer"
-      />
-      Doll
-    </label>
-
-    <label>
-      <input
-        type="radio"
-        name="stage2"
-        value="Car"
-        [(ngModel)]="stage2Answer"
-      />
-      Car
-    </label>
-
-    <p>Your choice: {{ stage2Answer }}</p>
-  </div>
-}
-@if (currentStage === 2) {
-  <div>
-    <p>Stage 3: Select all images that contain a car or a bicycle.</p>
-
-    <div class="image-grid">
-      @for (img of imageOptions; track img.id) {
-        <div
-          class="image-item"
-          (click)="toggleImageSelection(img.id)"
-          [class.selected]="selectedImageIds.includes(img.id)"
-        >
-          <img [src]="img.src" [alt]="img.alt" />
-        </div>
-      }
+      <div class="options-container">
+        @for (option of currentQuestion?.options; track $index) {
+          <label class="option-label">
+            <input
+              type="radio"
+              name="stage1-option"
+              [value]="$index"
+              [checked]="selectedOptionIndex === $index"
+              (change)="checkStage1Answer($index)"
+            />
+            <span class="option-text">{{ option }}</span>
+          </label>
+        }
+      </div>
     </div>
+  }
 
-    <p>Selected IDs: {{ selectedImageIds }}</p>
+  @if (currentStage === 1) {
+    <div>
+      <p>Stage 2: Type the characters you see</p>
+      
+      <div class="captcha-display-box">
+        <p class="captcha-text" [style]="stage2DistortionStyle">
+          {{ stage2CaptchaText }}
+        </p>
+      </div>
+      
+      <input type="text" [(ngModel)]="stage2UserInput" placeholder="Type the characters" class="captcha-input" />
+    </div>
+  }
+
+  @if (currentStage === 2) {
+    <div>
+      <p>Stage 3: Rotate the finger to point at the circle</p>
+      
+      <!-- Rotating finger pointing at fixed circle -->
+      <div class="finger-pointing-container">
+        <div class="finger-circle-area">
+          <!-- Rotating finger box -->
+          <div class="rotating-finger-box" [style.transform]="'rotate(' + currentAngle + 'deg)'">
+            <div class="pointing-finger">☝️</div>
+          </div>
+          
+          <!-- Fixed circle positioned inside the box -->
+          <div class="target-circle" [style.top]="circlePosition.top" [style.right]="circlePosition.right" [style.bottom]="circlePosition.bottom" [style.left]="circlePosition.left" [style.transform]="circlePosition.transform || ''"></div>
+        </div>
+      </div>
+
+      <!-- Rotation controls -->
+      <div class="rotation-controls">
+        <button (click)="rotateLeft()" class="rotate-btn">↺ Rotate Left (15°)</button>
+        <button (click)="rotateRight()" class="rotate-btn">Rotate Right (15°) ↻</button>
+      </div>
+
+      <!-- Info display -->
+      <div class="rotation-info">
+        <p>Challenge {{ stage3QuestionCount }} of {{ stage3MaxQuestions }}</p>
+      </div>
+    </div>
+  }
+
+  <div class="button-container">
+    <button (click)="nextStage()">
+      {{ currentStage === stages.length - 1 ? 'Complete CAPTCHA' : 'Next' }}
+    </button>
   </div>
-}
-
-<div>
-  <button (click)="prevStage()" [disabled]="currentStage === 0">
-    Previous
-  </button>
-  <button
-    (click)="nextStage()"
-    [disabled]="currentStage === stages.length - 1 || !isCurrentStageValid()"
-  >
-    Next
-  </button>
 </div>

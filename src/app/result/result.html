@@ -1,7 +1,37 @@
+<div class="result-container">
+  <div class="success-icon">✓</div>
+  
+  <h1>CAPTCHA Successfully Completed!</h1>
+  
+  <p class="success-message">
+    Congratulations! You have successfully passed all three stages of the CAPTCHA challenge.
+  </p>
 
-<h1>Captcha Completed</h1>
-<p>You have successfully passed all stages.</p>
+  <div class="achievements">
+    <div class="achievement">
+      <span class="achievement-icon">✓</span>
+      <span class="achievement-text">Stage 1: Logic Questions</span>
+    </div>
+    <div class="achievement">
+      <span class="achievement-icon">✓</span>
+      <span class="achievement-text">Stage 2: Character Recognition</span>
+    </div>
+    <div class="achievement">
+      <span class="achievement-icon">✓</span>
+      <span class="achievement-text">Stage 3: Image Rotation</span>
+    </div>
+  </div>
 
-<button routerLink="/">Back to Home</button>
-<!-- <a routerLink="/">Back to Home</a> -->
-<button (click)="restartCaptcha()">Try Again</button>
+  <p class="completion-text">
+    You have proven that you are human and not a bot. Your verification is complete!
+  </p>
+
+  <div class="button-group">
+    <button routerLink="/" class="btn btn-primary">
+      ↩ Back to Home
+    </button>
+    <button (click)="restartCaptcha()" class="btn btn-secondary">
+      ↻ Try Again
+    </button>
+  </div>
+</div>

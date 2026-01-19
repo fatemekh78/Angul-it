@@ -4,9 +4,13 @@
     <p>CAPTCHA Verification System</p>
   </header>
 
-  <main>
-    <app-captcha></app-captcha>
-  </main>
+  @if (errorMessage !== '') {
+    <div class="error-popup">
+      <p>{{ errorMessage }}</p>
+    </div>
+  }
 
-  <router-outlet></router-outlet>
+  <main [class.error-flash]="errorMessage !== ''">
+    <router-outlet></router-outlet>
+  </main>
 </div>
